@@ -8,11 +8,10 @@ Conservative paper-trading bot for the make.fun / predicted.gg race `predicted-s
 scored by annualized MPPM(gamma=10). Long/flat only, no shorting, no leverage.
 
 ## Strategy
-- Inverse-volatility per-symbol caps and a hard total-exposure cap (see `config.json`),
-  sized for gamma=10 variance drag rather than raw return.
-- Slow moving-average trend filter (5-minute sampling); enter only on a clear
-  fast-over-slow gap, exit when the trend breaks. Prediction contracts use
-  price-scaled sizing and tight spread filters instead of momentum churn.
+- Cross-sectional momentum rotation: SPY/QQQ/AAPL/NVDA ranked by blended
+  1-day/3-day return, only the two strongest held at equal weight inside a
+  28% total cap; a name is sold the moment it drops out of the top two.
+- Entries split into three tranches twenty minutes apart.
 - Kill switches anchored to UTC days (the scoring splits): halve exposure at
   -0.5% day PnL, flat at -0.8%, halt at -2% from peak; per-symbol -3% hard stop.
 - Every race order is tagged `client_order_id = mf1.<commit8>.<n>` with a
